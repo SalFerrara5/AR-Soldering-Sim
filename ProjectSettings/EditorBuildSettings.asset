@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/PreTest.unity
     guid: 972f58100e9000c4e9b9cc369fcb5ed4
   - enabled: 1
-    path: Assets/Scenes/Seg 1 Objects.unity
+    path: Assets/Scenes/seg 1 objects.unity
     guid: b50c5d623438833468ca9414a9d03ec6
   - enabled: 1
     path: Assets/Scenes/Seg 1 items.unity
