@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class SolderingGallery : MonoBehaviour
@@ -12,12 +13,21 @@ public class SolderingGallery : MonoBehaviour
     [Tooltip("Optional: small text like 1/8")]
     public TextMeshProUGUI counterText;
 
-    [Header("Buttons (optional, hidden at the ends)")]
+    [Header("Buttons")]
     public GameObject backButton;
     public GameObject nextButton;
 
+    [Tooltip("Optional. Leave empty to auto-find the text inside the Next button.")]
+    public TextMeshProUGUI nextButtonLabel;
+
     [Header("Options")]
     public bool loop = false;
+
+    [Header("Scene Change (exact scene file names)")]
+    public string nextSceneName = "Seg 1 safety info";
+    public string previousSceneName = "PreTest";
+    public string normalNextText = "NEXT";
+    public string lastSlideNextText = "NEXT SCENE";
 
     [Header("Pictures (same order as the list below)")]
     // 0 Solder Wire, 1 Soldering Iron, 2 Iron Holder, 3 Flux,
@@ -50,6 +60,13 @@ public class SolderingGallery : MonoBehaviour
 
     void Start()
     {
+        // Make sure the buttons are on, even if they were saved inactive.
+        if (backButton != null) backButton.SetActive(true);
+        if (nextButton != null) nextButton.SetActive(true);
+
+        if (nextButtonLabel == null && nextButton != null)
+            nextButtonLabel = nextButton.GetComponentInChildren<TextMeshProUGUI>(true);
+
         Show(0);
     }
 
@@ -58,17 +75,21 @@ public class SolderingGallery : MonoBehaviour
     {
         if (index < titles.Length - 1) Show(index + 1);
         else if (loop) Show(0);
+        else if (!string.IsNullOrEmpty(nextSceneName)) SceneManager.LoadScene(nextSceneName);
     }
 
     public void Back()
     {
         if (index > 0) Show(index - 1);
         else if (loop) Show(titles.Length - 1);
+        else if (!string.IsNullOrEmpty(previousSceneName)) SceneManager.LoadScene(previousSceneName);
     }
 
     void Show(int i)
     {
         index = i;
+        bool lastSlide = index >= titles.Length - 1;
+        bool hasNextScene = !string.IsNullOrEmpty(nextSceneName);
 
         if (titleText != null) titleText.text = titles[index];
         if (subtitleText != null) subtitleText.text = descriptions[index];
@@ -83,10 +104,14 @@ public class SolderingGallery : MonoBehaviour
         if (counterText != null)
             counterText.text = (index + 1) + "/" + titles.Length;
 
-        if (backButton != null) backButton.SetActive(loop || index > 0);
-        if (nextButton != null) nextButton.SetActive(loop || index < titles.Length - 1);
+        // Buttons stay visible. Only the Next label changes on the last slide.
+        if (nextButtonLabel != null)
+            nextButtonLabel.text = (lastSlide && hasNextScene && !loop) ? lastSlideNextText : normalNextText;
     }
 
     [ContextMenu("Test Next")]
     void TestNext() { Next(); }
+
+    [ContextMenu("Test Back")]
+    void TestBack() { Back(); }
 }
