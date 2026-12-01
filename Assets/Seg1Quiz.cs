@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class Seg1Quiz : MonoBehaviour
@@ -15,9 +16,15 @@ public class Seg1Quiz : MonoBehaviour
     // If left empty, details are shown under the question in smaller text.
     public TextMeshProUGUI DetailsText;
 
-    // Top-level button objects for C and D (auto-found if left empty).
+    // Top-level button objects for B, C and D (auto-found if left empty).
+    public GameObject ButtonB;
     public GameObject ButtonC;
     public GameObject ButtonD;
+
+    [Header("Scene Change (exact scene file names)")]
+    public string previousSceneName = "Seg 1 safety info";
+    public string failSceneName = "seg 1 objects";      // under 100%
+    public string passSceneName = "Segment 2 Solder";   // 100%
 
     string[] questions = {
         "Why should you solder in a well-ventilated area and with a fume extractor?",
@@ -50,10 +57,20 @@ public class Seg1Quiz : MonoBehaviour
 
     int question_num = -1;
     int correct = 0;
+    bool finished = false;
+    bool passed = false;
+
+    // The last question is an acknowledgment, so it isn't scored.
+    int ScoredCount { get { return questions.Length - 1; } }
 
     void Start()
     {
         // Auto-find the buttons if they weren't assigned in the Inspector.
+        if (ButtonB == null && AnswersB != null)
+        {
+            Button b = AnswersB.GetComponentInParent<Button>(true);
+            if (b != null) ButtonB = b.gameObject;
+        }
         if (ButtonC == null && AnswersC != null)
         {
             Button b = AnswersC.GetComponentInParent<Button>(true);
@@ -81,7 +98,15 @@ public class Seg1Quiz : MonoBehaviour
     {
         Debug.Log("Button pressed: " + AnswerText);
 
-        if (question_num >= 0 && question_num < questions.Length)
+        // Quiz is over: button A now continues to the next scene.
+        if (finished)
+        {
+            ContinueAfterQuiz();
+            return;
+        }
+
+        // Only the scored questions count toward the score.
+        if (question_num >= 0 && question_num < ScoredCount)
         {
             if (AnswerText == key[question_num])
             {
@@ -92,16 +117,29 @@ public class Seg1Quiz : MonoBehaviour
         NextQuestion();
     }
 
+    // Hook the Back button's OnClick to this: Seg1Quiz -> GoBack()
+    public void GoBack()
+    {
+        if (!string.IsNullOrEmpty(previousSceneName))
+            SceneManager.LoadScene(previousSceneName);
+    }
+
+    void ContinueAfterQuiz()
+    {
+        SceneManager.LoadScene(passed ? passSceneName : failSceneName);
+    }
+
     [ContextMenu("Test Press A")]
     void TestPressA()
     {
         UpdateQuestionText("A");
     }
 
-    void SetCDVisible(bool visible)
+    void SetBCDVisible(bool b, bool cd)
     {
-        if (ButtonC != null) ButtonC.SetActive(visible);
-        if (ButtonD != null) ButtonD.SetActive(visible);
+        if (ButtonB != null) ButtonB.SetActive(b);
+        if (ButtonC != null) ButtonC.SetActive(cd);
+        if (ButtonD != null) ButtonD.SetActive(cd);
     }
 
     void NextQuestion()
@@ -111,14 +149,22 @@ public class Seg1Quiz : MonoBehaviour
         // Quiz finished.
         if (question_num >= questions.Length)
         {
-            // Last question is an acknowledgment, so it isn't counted in the total.
-            Questions.text = "Quiz complete! Score: " + correct + "/" + (questions.Length - 1);
+            finished = true;
+            passed = (correct >= ScoredCount);
+
+            if (passed)
+                Questions.text = "Quiz complete! Score: " + correct + "/" + ScoredCount + "\nPerfect score!";
+            else
+                Questions.text = "Quiz complete! Score: " + correct + "/" + ScoredCount + "\nYou need 100% to continue. Review the objects and try again.";
+
             if (DetailsText != null) DetailsText.text = "";
-            AnswersA.text = "";
+
+            // Button A becomes the continue button; the others are hidden.
+            AnswersA.text = passed ? "Continue" : "Review";
             AnswersB.text = "";
             AnswersC.text = "";
             AnswersD.text = "";
-            SetCDVisible(false);
+            SetBCDVisible(false, false);
             return;
         }
 
@@ -143,7 +189,7 @@ public class Seg1Quiz : MonoBehaviour
 
         // Only show C and D if this question has them (hidden on T/F and acknowledgment).
         bool hasCD = a.Length > 2;
-        SetCDVisible(hasCD);
+        SetBCDVisible(true, hasCD);
 
         AnswersC.text = hasCD ? "C: " + a[2] : "";
         AnswersD.text = hasCD ? "D: " + a[3] : "";
