@@ -2827,7 +2827,7 @@ Transform:
   m_GameObject: {fileID: 940191712}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.299, z: 0}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4291,7 +4291,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   solder: {fileID: 5939758577754430665, guid: 357467646444f5642b0d84ae269a2087, type: 3}
-  render: {fileID: 2100000, guid: 87461a20bdedb6740b805ddf8be4a200, type: 2}
   time_solder_steps: 0.75
 --- !u!135 &1935238091
 SphereCollider:
