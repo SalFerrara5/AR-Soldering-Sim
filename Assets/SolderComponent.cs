@@ -5,7 +5,13 @@ using UnityEngine;
 public class SolderComponent : MonoBehaviour
 {
     public int AmountOverlapNeeded;
+    public GameObject SendActivation;
     private int AmountOverlapped = 0;
+
+    private void Start()
+    {
+        SendActivation.SetActive(false);
+    }
     public void Increment()
     {
         AmountOverlapped += 1;
@@ -27,11 +33,19 @@ public class SolderComponent : MonoBehaviour
             rb = GetComponent<Rigidbody>();
 
             // Freeze all position axes (X, Y, and Z)
-            rb.constraints = RigidbodyConstraints.FreezePosition;
-        } 
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+            Activate();
+        }
         else
         {
             Debug.Log("Change to grabbable");
         }
+    }
+
+    public void Activate()
+    {
+        // SendActivation.SendMessage("Activate", true, SendMessageOptions.DontRequireReceiver);
+        SendActivation.SetActive(true);
+        Debug.Log("ACTIVATE");
     }
 }
