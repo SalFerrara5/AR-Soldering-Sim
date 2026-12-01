@@ -1061,7 +1061,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2353561579252473944, guid: 708bb04189b8488418aa725e7f94bbe8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -2353561579252473944, guid: 708bb04189b8488418aa725e7f94bbe8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -2067,7 +2067,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 1: Safety Information'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: Seg 1 Quiz
+  previousSceneName: seg 1 objects
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 21300000, guid: f5b1a8b14ed5ce7438234d7df03217c3, type: 3}
   - {fileID: 21300000, guid: 6bed8b27759a01f478c514f7d6e5ecd0, type: 3}
@@ -2234,7 +2244,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 1: Safety Information'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: Seg 1 Quiz
+  previousSceneName: seg 1 objects
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 21300000, guid: f5b1a8b14ed5ce7438234d7df03217c3, type: 3}
   - {fileID: 21300000, guid: 6bed8b27759a01f478c514f7d6e5ecd0, type: 3}
@@ -2633,7 +2653,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2353561579252473944, guid: 708bb04189b8488418aa725e7f94bbe8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -2353561579252473944, guid: 708bb04189b8488418aa725e7f94bbe8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
