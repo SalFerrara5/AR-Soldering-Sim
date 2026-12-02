@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 public class ChangeQuestion : MonoBehaviour
 {
     public TextMeshProUGUI Questions;
@@ -61,6 +62,11 @@ public class ChangeQuestion : MonoBehaviour
                     };
     int question_num = 0;
     int correct = 0;
+
+
+    [Header("Scene Change (exact scene file names)")]
+    public string passSceneName = "Seg 1 safety info";
+    bool first = false;
     public void UpdateQuestionText(string AnswerText)
     {
         if (question_num < questions.Length)
@@ -78,6 +84,19 @@ public class ChangeQuestion : MonoBehaviour
             AnswersD.text = "D: " + answers[question_num, 3];
             
             question_num += 1;
+        }
+        else
+        {
+            Questions.text = "Test Complete!";
+            AnswersA.text = "Press any button to continue.";
+            AnswersB.text = "";
+            AnswersC.text = "";
+            AnswersD.text = "";
+            if (first)
+            {
+                SceneManager.LoadScene(passSceneName);
+            }
+            first = true;
         }
         Debug.Log(question_num);
     }

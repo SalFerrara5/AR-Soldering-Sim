@@ -2380,6 +2380,7 @@ MonoBehaviour:
   AnswersC: {fileID: 1929404513}
   AnswersD: {fileID: 1580496660}
   ShowAnswers: {fileID: 1761198033}
+  passSceneName: seg 1 objects
 --- !u!114 &1544656531 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3159214461815610380, guid: 51ba61fa774ccd14fb1f3743d17109a4, type: 3}
