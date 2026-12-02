@@ -25,7 +25,7 @@ public class SolderingGallery : MonoBehaviour
 
     [Header("Title Screen")]
     public bool showTitleScreen = true;
-    public string titleScreenTitle = "Segment 1: Required Tools and Objects";
+    public string titleScreenTitle = "Segment 1.1: Required Tools and Objects";
     public string titleScreenSubtitle = "";
     public string titleScreenNextText = "START";
 
