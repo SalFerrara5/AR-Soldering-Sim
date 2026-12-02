@@ -13969,9 +13969,37 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7810102270445867713, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00781
+      objectReference: {fileID: 0}
+    - target: {fileID: -4096120871940991593, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0148
+      objectReference: {fileID: 0}
+    - target: {fileID: -2075147987615851502, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00726
+      objectReference: {fileID: 0}
+    - target: {fileID: -738521783007256749, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00766
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fe626ccb5e2957047a70755517194af9, type: 3}
       propertyPath: m_Name
       value: PCB_Simple_01_with_Components
+      objectReference: {fileID: 0}
+    - target: {fileID: 5021228346462164004, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0148
+      objectReference: {fileID: 0}
+    - target: {fileID: 8069349432158667234, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0252
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179017853419834167, guid: fe626ccb5e2957047a70755517194af9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0149
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
