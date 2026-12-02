@@ -13751,10 +13751,10 @@ MonoBehaviour:
   _maxInteractors: -1
   _maxSelectingInteractors: -1
   _data: {fileID: 0}
-  _pointableElement: {fileID: 1369710393}
-  _boundsCollider: {fileID: 1369710395}
+  _pointableElement: {fileID: 0}
+  _boundsCollider: {fileID: 0}
   _colliders:
-  - {fileID: 1369710395}
+  - {fileID: 0}
 --- !u!114 &1158795247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16020,6 +16020,7 @@ GameObject:
   - component: {fileID: 1369710394}
   - component: {fileID: 1369710393}
   - component: {fileID: 1369710395}
+  - component: {fileID: 1369710400}
   m_Layer: 0
   m_Name: '[BuildingBlock] Cube'
   m_TagString: Iron
@@ -16179,12 +16180,34 @@ Transform:
   m_GameObject: {fileID: 1369710392}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.214, y: 0.719, z: 0.089}
+  m_LocalPosition: {x: 2.214, y: 0.719, z: 0.054}
   m_LocalScale: {x: 59.02685, y: 52.065674, z: 52.065674}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!64 &1369710400
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369710392}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4711208715938537054, guid: 4ae08ea1a2bf38846be5887ebbc161db, type: 3}
 --- !u!1 &1377374555
 GameObject:
   m_ObjectHideFlags: 0
@@ -23617,8 +23640,8 @@ MonoBehaviour:
   _maxInteractors: -1
   _maxSelectingInteractors: -1
   _data: {fileID: 0}
-  _pointableElement: {fileID: 1369710393}
-  _rigidbody: {fileID: 1369710394}
+  _pointableElement: {fileID: 0}
+  _rigidbody: {fileID: 0}
   _grabSource: {fileID: 0}
   _useClosestPointAsGrabSource: 0
   _releaseDistance: 0
@@ -23639,8 +23662,8 @@ MonoBehaviour:
   _maxInteractors: -1
   _maxSelectingInteractors: -1
   _data: {fileID: 0}
-  _pointableElement: {fileID: 1369710393}
-  _rigidbody: {fileID: 1369710394}
+  _pointableElement: {fileID: 0}
+  _rigidbody: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.5
