@@ -1,5 +1,5 @@
 using Oculus.Interaction;
-using Oculus.Voice.Windows;
+//using Oculus.Voice.Windows;
 using UnityEngine;
 
 public class SolderComponent : MonoBehaviour
