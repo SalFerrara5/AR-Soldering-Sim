@@ -13,18 +13,28 @@ public class Seg1Quiz : MonoBehaviour
     public TextMeshProUGUI ShowAnswers;
 
     // Optional: a separate text object for long explanations.
-    // If left empty, details are shown under the question in smaller text.
     public TextMeshProUGUI DetailsText;
 
-    // Top-level button objects for B, C and D (auto-found if left empty).
+    [Header("Answer buttons (drag the button objects from the Hierarchy)")]
+    public GameObject ButtonA;   // also becomes the single Continue button at the end
     public GameObject ButtonB;
     public GameObject ButtonC;
     public GameObject ButtonD;
+
+    [Tooltip("The text ON button A (leave empty to auto-find inside Button A).")]
+    public TextMeshProUGUI ButtonALabel;
+
+    [Header("Continue button text")]
+    public string passButtonText = "NEXT SCENE";
+    public string failButtonText = "REVIEW";
 
     [Header("Scene Change (exact scene file names)")]
     public string previousSceneName = "Seg 1 safety info";
     public string failSceneName = "seg 1 objects";      // under 100%
     public string passSceneName = "Segment 2 Solder";   // 100%
+
+    [Header("Anti double-press")]
+    public float pressCooldown = 0.5f;
 
     string[] questions = {
         "Why should you solder in a well-ventilated area and with a fume extractor?",
@@ -39,8 +49,7 @@ public class Seg1Quiz : MonoBehaviour
     string[] details = {
         "", "", "", "", "",
         "Turn off the iron, put it safely in the holder, " +
-        "tell the instructor, and call pubsafe orgo to the health center as needed.\n" +
-        "Fill out EHS incident form:\nehs.rpi.edu/form/ehs-incident-report"
+        "tell the instructor, and call pubsafe orgo to the health center as needed. Fill out EHS incident form online"
     };
 
     string[][] answers = {
@@ -59,30 +68,37 @@ public class Seg1Quiz : MonoBehaviour
     int correct = 0;
     bool finished = false;
     bool passed = false;
+    float lastPressTime = -10f;
 
     // The last question is an acknowledgment, so it isn't scored.
     int ScoredCount { get { return questions.Length - 1; } }
 
+    GameObject FindButton(TextMeshProUGUI label)
+    {
+        if (label == null) return null;
+        Button b = label.GetComponentInParent<Button>(true);
+        return b != null ? b.gameObject : null;
+    }
+
+    bool PressAllowed()
+    {
+        if (Time.unscaledTime - lastPressTime < pressCooldown) return false;
+        lastPressTime = Time.unscaledTime;
+        return true;
+    }
+
     void Start()
     {
-        // Auto-find the buttons if they weren't assigned in the Inspector.
-        if (ButtonB == null && AnswersB != null)
-        {
-            Button b = AnswersB.GetComponentInParent<Button>(true);
-            if (b != null) ButtonB = b.gameObject;
-        }
-        if (ButtonC == null && AnswersC != null)
-        {
-            Button b = AnswersC.GetComponentInParent<Button>(true);
-            if (b != null) ButtonC = b.gameObject;
-        }
-        if (ButtonD == null && AnswersD != null)
-        {
-            Button b = AnswersD.GetComponentInParent<Button>(true);
-            if (b != null) ButtonD = b.gameObject;
-        }
-        if (ButtonC == null || ButtonD == null)
-            Debug.LogWarning("ButtonC/ButtonD not found. Assign them in the Inspector so they can be hidden.");
+        if (ButtonA == null) ButtonA = FindButton(AnswersA);
+        if (ButtonB == null) ButtonB = FindButton(AnswersB);
+        if (ButtonC == null) ButtonC = FindButton(AnswersC);
+        if (ButtonD == null) ButtonD = FindButton(AnswersD);
+
+        if (ButtonA == null)
+            Debug.LogWarning("ButtonA not found. Drag button A into the Button A field so it can become the Continue button.");
+
+        if (ButtonALabel == null && ButtonA != null)
+            ButtonALabel = ButtonA.GetComponentInChildren<TextMeshProUGUI>(true);
 
         // Shrink long question text to fit instead of overflowing.
         Questions.enableAutoSizing = true;
@@ -94,14 +110,17 @@ public class Seg1Quiz : MonoBehaviour
         NextQuestion();
     }
 
+    // Answer buttons: Seg1Quiz -> UpdateQuestionText(string) with "A"/"B"/"C"/"D"
     public void UpdateQuestionText(string AnswerText)
     {
+        if (!PressAllowed()) return;
+
         Debug.Log("Button pressed: " + AnswerText);
 
-        // Quiz is over: button A now continues to the next scene.
+        // Quiz is over: the single Continue button (A) goes to the right scene.
         if (finished)
         {
-            ContinueAfterQuiz();
+            LoadResultScene();
             return;
         }
 
@@ -117,26 +136,27 @@ public class Seg1Quiz : MonoBehaviour
         NextQuestion();
     }
 
-    // Hook the Back button's OnClick to this: Seg1Quiz -> GoBack()
+    // Optional Back button OnClick: Seg1Quiz -> GoBack()
     public void GoBack()
     {
+        if (!PressAllowed()) return;
         if (!string.IsNullOrEmpty(previousSceneName))
             SceneManager.LoadScene(previousSceneName);
     }
 
-    void ContinueAfterQuiz()
+    void LoadResultScene()
     {
-        SceneManager.LoadScene(passed ? passSceneName : failSceneName);
+        string target = passed ? passSceneName : failSceneName;
+        if (!string.IsNullOrEmpty(target))
+            SceneManager.LoadScene(target);
     }
 
     [ContextMenu("Test Press A")]
-    void TestPressA()
-    {
-        UpdateQuestionText("A");
-    }
+    void TestPressA() { UpdateQuestionText("A"); }
 
-    void SetBCDVisible(bool b, bool cd)
+    void SetAnswerButtons(bool a, bool b, bool cd)
     {
+        if (ButtonA != null) ButtonA.SetActive(a);
         if (ButtonB != null) ButtonB.SetActive(b);
         if (ButtonC != null) ButtonC.SetActive(cd);
         if (ButtonD != null) ButtonD.SetActive(cd);
@@ -146,7 +166,7 @@ public class Seg1Quiz : MonoBehaviour
     {
         question_num++;
 
-        // Quiz finished.
+        // Quiz finished: one Continue button only.
         if (question_num >= questions.Length)
         {
             finished = true;
@@ -159,12 +179,14 @@ public class Seg1Quiz : MonoBehaviour
 
             if (DetailsText != null) DetailsText.text = "";
 
-            // Button A becomes the continue button; the others are hidden.
-            AnswersA.text = passed ? "Continue" : "Review";
+            AnswersA.text = "";
             AnswersB.text = "";
             AnswersC.text = "";
             AnswersD.text = "";
-            SetBCDVisible(false, false);
+
+            SetAnswerButtons(true, false, false);   // keep only A, as the Continue button
+            if (ButtonALabel != null)
+                ButtonALabel.text = passed ? passButtonText : failButtonText;
             return;
         }
 
@@ -189,9 +211,12 @@ public class Seg1Quiz : MonoBehaviour
 
         // Only show C and D if this question has them (hidden on T/F and acknowledgment).
         bool hasCD = a.Length > 2;
-        SetBCDVisible(true, hasCD);
+        SetAnswerButtons(true, true, hasCD);
 
         AnswersC.text = hasCD ? "C: " + a[2] : "";
         AnswersD.text = hasCD ? "D: " + a[3] : "";
+
+        // Restore button A's own label to "A" during the quiz.
+        if (ButtonALabel != null) ButtonALabel.text = "A";
     }
 }
