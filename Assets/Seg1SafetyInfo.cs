@@ -25,7 +25,7 @@ public class SolderingSafety : MonoBehaviour
 
     [Header("Title Screen")]
     public bool showTitleScreen = true;
-    public string titleScreenTitle = "Segment 1: Safety Information";
+    public string titleScreenTitle = "Segment 1.2: Safety Information";
     public string titleScreenSubtitle = "";
     public string titleScreenNextText = "START";
 
