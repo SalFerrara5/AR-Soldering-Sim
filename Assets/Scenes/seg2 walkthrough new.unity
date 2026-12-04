@@ -2066,7 +2066,7 @@ MonoBehaviour:
   titleScreenTitle: 'Segment 2: Soldering Walkthrough'
   titleScreenSubtitle: 
   titleScreenNextText: START
-  nextSceneName: 
+  nextSceneName: Seg2 Joint Ins quiz
   previousSceneName: Seg 1 Quiz
   normalNextText: NEXT
   lastSlideNextText: NEXT SCENE
@@ -3691,7 +3691,7 @@ MonoBehaviour:
   titleScreenTitle: 'Segment 2: Soldering Walkthrough'
   titleScreenSubtitle: 
   titleScreenNextText: START
-  nextSceneName: 
+  nextSceneName: Seg2 Joint Ins quiz
   previousSceneName: Seg 1 Quiz
   normalNextText: NEXT
   lastSlideNextText: NEXT SCENE
