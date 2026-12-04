@@ -25,7 +25,7 @@ public class SolderingGallery : MonoBehaviour
 
     [Header("Title Screen")]
     public bool showTitleScreen = true;
-    public string titleScreenTitle = "Segment 1: Required Tools and Objects";
+    public string titleScreenTitle = "Segment 1.1: Required Tools and Objects";
     public string titleScreenSubtitle = "";
     public string titleScreenNextText = "START";
 
@@ -33,7 +33,7 @@ public class SolderingGallery : MonoBehaviour
     public string nextSceneName = "Seg 1 safety info";
     public string previousSceneName = "PreTest";
     public string normalNextText = "NEXT";
-    public string lastSlideNextText = "NEXT SCENE";
+    public string lastSlideNextText = "NEXT PART";
 
     [Header("Anti double-press")]
     [Tooltip("Seconds to ignore extra clicks after a press.")]

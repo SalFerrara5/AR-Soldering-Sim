@@ -25,13 +25,13 @@ public class Seg1Quiz : MonoBehaviour
     public TextMeshProUGUI ButtonALabel;
 
     [Header("Continue button text")]
-    public string passButtonText = "NEXT SCENE";
+    public string passButtonText = "CONTINUE";
     public string failButtonText = "REVIEW";
 
     [Header("Scene Change (exact scene file names)")]
     public string previousSceneName = "Seg 1 safety info";
     public string failSceneName = "seg 1 objects";      // under 100%
-    public string passSceneName = "Segment 2 Solder";   // 100%
+    public string passSceneName = "Seg2 walkthrough new";   // 100%
 
     [Header("Anti double-press")]
     public float pressCooldown = 0.5f;
@@ -62,7 +62,7 @@ public class Seg1Quiz : MonoBehaviour
     };
 
     // For T/F questions: "A" = True, "B" = False.
-    string[] key = { "A", "D", "B", "B", "A", "A" };
+    string[] key = { "A", "D", "B", "B", "B", "A" };
 
     int question_num = -1;
     int correct = 0;
