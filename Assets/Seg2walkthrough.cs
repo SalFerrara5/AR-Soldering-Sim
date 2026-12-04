@@ -26,15 +26,15 @@ public class Segment2Walkthrough : MonoBehaviour
 
     [Header("Title Screen")]
     public bool showTitleScreen = true;
-    public string titleScreenTitle = "Segment 2: LED Soldering Walkthrough";
-    public string titleScreenSubtitle = "";
+    public string titleScreenTitle = "Segment 2.1: LED Soldering Walkthrough";
+    public string titleScreenSubtitle = "Segment 2 assets";
     public string titleScreenNextText = "START";
 
     [Header("Scene Change (exact scene file names)")]
     public string nextSceneName = "";
     public string previousSceneName = "Seg 1 Quiz";
     public string normalNextText = "NEXT";
-    public string lastSlideNextText = "NEXT SCENE";
+    public string lastSlideNextText = "NEXT PART";
 
     [Header("Anti double-press")]
     [Tooltip("Seconds to ignore extra clicks after a press.")]

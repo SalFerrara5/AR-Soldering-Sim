@@ -33,7 +33,7 @@ public class SolderingGallery : MonoBehaviour
     public string nextSceneName = "Seg 1 safety info";
     public string previousSceneName = "PreTest";
     public string normalNextText = "NEXT";
-    public string lastSlideNextText = "NEXT SCENE";
+    public string lastSlideNextText = "NEXT PART";
 
     [Header("Anti double-press")]
     [Tooltip("Seconds to ignore extra clicks after a press.")]

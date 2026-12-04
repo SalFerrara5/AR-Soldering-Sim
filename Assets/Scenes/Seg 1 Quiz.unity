@@ -3195,7 +3195,7 @@ MonoBehaviour:
   failButtonText: REVIEW
   previousSceneName: Seg 1 safety info
   failSceneName: seg 1 objects
-  passSceneName: Segment 2 Solder
+  passSceneName: seg2 walkthrough new
   pressCooldown: 0.5
 --- !u!1001 &1107392524
 PrefabInstance:
