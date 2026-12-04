@@ -17340,6 +17340,7 @@ GameObject:
   - component: {fileID: 1369710393}
   - component: {fileID: 1369710395}
   - component: {fileID: 1369710400}
+  - component: {fileID: 1369710401}
   m_Layer: 0
   m_Name: '[BuildingBlock] Cube'
   m_TagString: Iron
@@ -17499,7 +17500,7 @@ Transform:
   m_GameObject: {fileID: 1369710392}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.368, y: 0.719, z: 3.447}
+  m_LocalPosition: {x: 0.368, y: 0.66, z: -0.29}
   m_LocalScale: {x: 59.02685, y: 52.065674, z: 52.065674}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17522,11 +17523,25 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4711208715938537054, guid: 4ae08ea1a2bf38846be5887ebbc161db, type: 3}
+--- !u!114 &1369710401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369710392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e676b3597ad770e4a9d9d98a6dc9edc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AmountOverlapNeeded: 1
+  SendActivation: {fileID: 296893896}
 --- !u!1 &1377374555
 GameObject:
   m_ObjectHideFlags: 0
@@ -20744,7 +20759,6 @@ GameObject:
   - component: {fileID: 1651834849}
   - component: {fileID: 1651834848}
   - component: {fileID: 1651834847}
-  - component: {fileID: 1651834855}
   m_Layer: 0
   m_Name: '[BuildingBlock] Cube (4)'
   m_TagString: Iron
@@ -20925,26 +20939,12 @@ Transform:
   m_GameObject: {fileID: 1651834846}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.419, y: 0.291, z: 3.452}
+  m_LocalPosition: {x: 0.419, y: 0.23200005, z: -0.28499997}
   m_LocalScale: {x: 104339.42, y: 65898.92, z: 10935.011}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!114 &1651834855
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1651834846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e676b3597ad770e4a9d9d98a6dc9edc8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AmountOverlapNeeded: 3
-  SendActivation: {fileID: 296893896}
 --- !u!1 &1654091909
 GameObject:
   m_ObjectHideFlags: 0
@@ -22641,11 +22641,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.327
+      value: 0.174
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.295
+      value: 1.928
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25112,7 +25112,7 @@ Transform:
   m_GameObject: {fileID: 1977929041}
   serializedVersion: 2
   m_LocalRotation: {x: 1, y: 0, z: 0, w: 0}
-  m_LocalPosition: {x: -0.32499993, y: 1.304, z: 2.889}
+  m_LocalPosition: {x: -0.246, y: 0.981, z: -1.0179998}
   m_LocalScale: {x: 0.0042899013, y: 0.0042899013, z: 0.0042899013}
   m_ConstrainProportionsScale: 1
   m_Children:
