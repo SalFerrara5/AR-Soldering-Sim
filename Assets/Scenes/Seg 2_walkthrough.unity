@@ -1272,8 +1272,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 21300000, guid: 56c286f2e1d86d449a2d10d6740fbaf5, type: 3}
   - {fileID: 21300000, guid: a7f7f843d0979344ba15815b3ee29395, type: 3}
@@ -1598,8 +1607,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 21300000, guid: 56c286f2e1d86d449a2d10d6740fbaf5, type: 3}
   - {fileID: 21300000, guid: a7f7f843d0979344ba15815b3ee29395, type: 3}
@@ -6510,8 +6528,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 0}
   - {fileID: 0}
@@ -7969,8 +7996,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 0}
   - {fileID: 0}
@@ -8209,8 +8245,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 0}
   - {fileID: 0}
@@ -9127,8 +9172,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 0}
   - {fileID: 0}
@@ -9294,8 +9348,17 @@ MonoBehaviour:
   counterText: {fileID: 0}
   backButton: {fileID: 495444467}
   nextButton: {fileID: 122945509}
+  nextButtonLabel: {fileID: 0}
   loop: 0
-  debugLogs: 1
+  showTitleScreen: 1
+  titleScreenTitle: 'Segment 2: LED Soldering Walkthrough'
+  titleScreenSubtitle: 
+  titleScreenNextText: START
+  nextSceneName: 
+  previousSceneName: Seg 1 Quiz
+  normalNextText: NEXT
+  lastSlideNextText: NEXT SCENE
+  pressCooldown: 0.5
   pictures:
   - {fileID: 0}
   - {fileID: 0}

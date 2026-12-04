@@ -17499,7 +17499,7 @@ Transform:
   m_GameObject: {fileID: 1369710392}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.368, y: 0.719, z: 3.447}
+  m_LocalPosition: {x: 0.368, y: 0.66, z: -0.29}
   m_LocalScale: {x: 59.02685, y: 52.065674, z: 52.065674}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17522,7 +17522,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
@@ -20925,7 +20925,7 @@ Transform:
   m_GameObject: {fileID: 1651834846}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.419, y: 0.291, z: 3.452}
+  m_LocalPosition: {x: 0.419, y: 0.242, z: -0.28499997}
   m_LocalScale: {x: 104339.42, y: 65898.92, z: 10935.011}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22637,15 +22637,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.537
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.327
+      value: 0.007
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.295
+      value: 0.814
       objectReference: {fileID: 0}
     - target: {fileID: 897537686178030139, guid: 6b196de96e7d16b4297c1980179ae439, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25112,7 +25112,7 @@ Transform:
   m_GameObject: {fileID: 1977929041}
   serializedVersion: 2
   m_LocalRotation: {x: 1, y: 0, z: 0, w: 0}
-  m_LocalPosition: {x: -0.32499993, y: 1.304, z: 2.889}
+  m_LocalPosition: {x: -0.246, y: 0.981, z: -0.9404}
   m_LocalScale: {x: 0.0042899013, y: 0.0042899013, z: 0.0042899013}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -26730,5 +26730,5 @@ SceneRoots:
   - {fileID: 1363698182}
   - {fileID: 597634582}
   - {fileID: 570470167}
-  - {fileID: 1651834854}
   - {fileID: 1792350445}
+  - {fileID: 1651834854}
