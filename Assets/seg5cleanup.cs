@@ -25,7 +25,7 @@ public class seg5cleanup : MonoBehaviour
 
     [Header("Title Screen")]
     public bool showTitleScreen = true;
-    public string titleScreenTitle = "Clean up!";
+    public string titleScreenTitle = "Segment 5: Clean up!";
     public string titleScreenSubtitle = "";
     public string titleScreenNextText = "START";
 
@@ -33,7 +33,7 @@ public class seg5cleanup : MonoBehaviour
     public string nextSceneName = "Seg2 walkthrough new";
     public string previousSceneName = "seg 1 objects";
     public string normalNextText = "NEXT";
-    public string lastSlideNextText = "TAKE QUIZ";
+    public string lastSlideNextText = "TAKE EXAM";
 
     [Header("Anti double-press")]
     [Tooltip("Seconds to ignore extra clicks after a press.")]
