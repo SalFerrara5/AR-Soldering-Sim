@@ -2557,6 +2557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deca70e4486b1074b868a8f0677e613c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsPostTest: 1
   Questions: {fileID: 1544656531}
   AnswersA: {fileID: 804799975}
   AnswersB: {fileID: 32019297}

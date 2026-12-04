@@ -309,7 +309,7 @@ GameObject:
   - component: {fileID: 13453283}
   m_Layer: 0
   m_Name: LED
-  m_TagString: Iron
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8299,7 +8299,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.31, z: 0.72}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 13453282}
@@ -11793,9 +11793,9 @@ Transform:
   m_GameObject: {fileID: 811420792}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.45, y: -0.31, z: 0.72}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0.695, y: -0.31, z: 0.72}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 13453282}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12149,9 +12149,9 @@ Transform:
   m_GameObject: {fileID: 831339371}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.49, y: -0.31, z: 0.72}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: -0.592, y: -0.31, z: 0.72}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 13453282}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -20172,6 +20172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deca70e4486b1074b868a8f0677e613c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsPostTest: 0
   Questions: {fileID: 1544656531}
   AnswersA: {fileID: 804799975}
   AnswersB: {fileID: 0}

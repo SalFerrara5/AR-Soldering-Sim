@@ -26,7 +26,7 @@ public class SolderComponent : MonoBehaviour
     private Rigidbody rb;
     private void CheckSolderFilled()
     {
-        if (AmountOverlapped + 1 >= AmountOverlapNeeded)
+        if (AmountOverlapped > 0)
         {
             Debug.Log("Change to not grabbable");
             GetComponent<Grabbable>().enabled = false;
@@ -34,6 +34,9 @@ public class SolderComponent : MonoBehaviour
 
             // Freeze all position axes (X, Y, and Z)
             rb.constraints = RigidbodyConstraints.FreezeAll;
+        }
+        if (AmountOverlapped >= AmountOverlapNeeded)
+        {
             Activate();
         }
         else
