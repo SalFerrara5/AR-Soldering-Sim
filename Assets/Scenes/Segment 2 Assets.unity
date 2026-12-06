@@ -15285,7 +15285,7 @@ GameObject:
   - component: {fileID: 1239490228}
   - component: {fileID: 1239490227}
   m_Layer: 0
-  m_Name: LED
+  m_Name: PCB Board
   m_TagString: Iron
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
