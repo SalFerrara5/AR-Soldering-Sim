@@ -121,9 +121,20 @@ namespace ARSolder.Diagnostics
                     continue;
 
                 string path = PathOf(mb.transform);
-                if (path.IndexOf("Hand", StringComparison.OrdinalIgnoreCase) < 0)
-                    continue;
-                if (path.IndexOf("Controller", StringComparison.OrdinalIgnoreCase) >= 0)
+
+                // Match hierarchy segments, not substrings: the hand branch is called
+                // "Hand and No Controller", which contains the word Controller.
+                bool isHandBranch = false;
+                bool isControllerBranch = false;
+                foreach (string segment in path.Split('/'))
+                {
+                    if (segment.StartsWith("Hand", StringComparison.OrdinalIgnoreCase))
+                        isHandBranch = true;
+                    if (segment.Equals("Controller", StringComparison.OrdinalIgnoreCase))
+                        isControllerBranch = true;
+                }
+
+                if (!isHandBranch || isControllerBranch)
                     continue;
 
                 found++;

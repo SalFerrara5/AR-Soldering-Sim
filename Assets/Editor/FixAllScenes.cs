@@ -186,107 +186,64 @@ namespace ARSolder.Diagnostics
             report.AppendLine("  EventSystems=" + eventSystems.Count
                               + "  " + ModuleTypeName + "s=" + modules.Count);
 
-            // The keeper must not live inside a Canvas, otherwise it disappears
-            // whenever that panel is switched off.
-            EventSystem keeper = null;
-            foreach (EventSystem es in eventSystems)
+            // PointableCanvasModule keeps a static instance that it assigns in Awake, and
+            // Unity calls Awake even on a disabled component. So merely disabling a
+            // duplicate still lets it steal that instance: the canvases then register with
+            // a module that is never updated, and the UI goes completely dead. The
+            // duplicates have to be removed, not disabled.
+            bool ideal = eventSystems.Count == 1
+                         && eventSystems[0] != null
+                         && eventSystems[0].enabled
+                         && !IsUnderCanvas(eventSystems[0].transform)
+                         && modules.Count == 1
+                         && modules[0] != null
+                         && modules[0].enabled
+                         && modules[0].gameObject == eventSystems[0].gameObject;
+
+            if (ideal)
             {
-                if (es != null && !IsUnderCanvas(es.transform) && es.gameObject.activeInHierarchy)
-                {
-                    keeper = es;
-                    break;
-                }
-            }
-
-            if (keeper == null)
-            {
-                var go = new GameObject(RootEventSystemName);
-                Undo.RegisterCreatedObjectUndo(go, "Create EventSystem");
-
-                keeper = go.AddComponent<EventSystem>();
-                Type moduleType = GetModuleType();
-                if (moduleType != null)
-                    go.AddComponent(moduleType);
-
-                report.AppendLine("  + created root EventSystem with " + ModuleTypeName);
-                changed = true;
-            }
-            else
-            {
-                report.AppendLine("  keeper: " + PathOf(keeper.transform));
-            }
-
-            if (!keeper.enabled)
-            {
-                Undo.RecordObject(keeper, "Enable EventSystem");
-                keeper.enabled = true;
-                report.AppendLine("  * enabled the keeper EventSystem");
-                changed = true;
-            }
-
-            MonoBehaviour keeperModule = FindModuleOn(keeper.gameObject);
-
-            if (keeperModule == null)
-            {
-                Type moduleType = GetModuleType();
-                if (moduleType != null)
-                {
-                    keeperModule = keeper.gameObject.AddComponent(moduleType) as MonoBehaviour;
-                    report.AppendLine("  + added " + ModuleTypeName + " to the keeper");
-                    changed = true;
-                }
-            }
-
-            if (keeperModule != null)
-            {
-                if (!keeperModule.enabled)
-                {
-                    Undo.RecordObject(keeperModule, "Enable PointableCanvasModule");
-                    keeperModule.enabled = true;
-                    report.AppendLine("  * enabled the keeper " + ModuleTypeName);
-                    changed = true;
-                }
-
-                if (EnsureExclusive(keeperModule))
-                {
-                    report.AppendLine("  * set exclusive mode on the keeper module");
-                    changed = true;
-                }
+                report.AppendLine("  already one root EventSystem with one module");
+                return changed;
             }
 
             foreach (EventSystem es in eventSystems)
             {
-                if (es == null || es == keeper)
+                if (es == null)
                     continue;
 
-                if (es.enabled)
-                {
-                    Undo.RecordObject(es, "Disable duplicate EventSystem");
-                    es.enabled = false;
-                    report.AppendLine("  - disabled EventSystem on " + PathOf(es.transform));
-                    changed = true;
-                }
+                report.AppendLine("  - removed EventSystem from " + PathOf(es.transform));
+                Undo.DestroyObjectImmediate(es);
+                changed = true;
             }
 
             foreach (MonoBehaviour module in modules)
             {
-                if (module == null || module == keeperModule)
+                if (module == null)
                     continue;
 
-                if (keeperModule != null && module.gameObject == keeperModule.gameObject)
-                    continue;
+                report.AppendLine("  - removed " + ModuleTypeName + " from " + PathOf(module.transform));
+                Undo.DestroyObjectImmediate(module);
+                changed = true;
+            }
 
-                if (module.enabled)
+            var go = new GameObject(RootEventSystemName);
+            Undo.RegisterCreatedObjectUndo(go, "Create EventSystem");
+            go.AddComponent<EventSystem>();
+
+            Type moduleType = GetModuleType();
+            if (moduleType != null)
+            {
+                var created = go.AddComponent(moduleType) as MonoBehaviour;
+                if (created != null)
                 {
-                    Undo.RecordObject(module, "Disable duplicate PointableCanvasModule");
-                    module.enabled = false;
-                    report.AppendLine("  - disabled " + ModuleTypeName + " on " + PathOf(module.transform));
+                    EnsureExclusive(created);
+                    report.AppendLine("  + created root '" + RootEventSystemName + "' with one " + ModuleTypeName);
                     changed = true;
                 }
             }
 
-            if (!changed)
-                report.AppendLine("  already clean");
+            if (moduleType == null)
+                report.AppendLine("  ! " + ModuleTypeName + " type was not found; EventSystem created without a module");
 
             return changed;
         }
