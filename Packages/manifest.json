@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.meta.xr.sdk.all": "209.0.0",
+    "com.meta.xr.sdk.all": "210.0.0",
     "com.meta.xr.sdk.audio": "85.0.0",
     "com.unity.ai.assistant": "2.21.0-pre.2",
     "com.unity.ai.inference": "2.6.1",

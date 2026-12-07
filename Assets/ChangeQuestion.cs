@@ -1,8 +1,17 @@
+using System.IO;
 using TMPro;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class ChangeQuestion : MonoBehaviour
 {
+    [System.Serializable]
+    public class PlayerData
+    {
+        public int correct_ans = 0;
+    }
+
+    public bool IsPostTest = false;
     public TextMeshProUGUI Questions;
     public TextMeshProUGUI AnswersA;
     public TextMeshProUGUI AnswersB;
@@ -87,17 +96,61 @@ public class ChangeQuestion : MonoBehaviour
         }
         else
         {
-            Questions.text = "Test Complete!";
-            AnswersA.text = "Press any button to continue.";
-            AnswersB.text = "";
-            AnswersC.text = "";
-            AnswersD.text = "";
-            if (first)
+            if (IsPostTest == false)
             {
-                SceneManager.LoadScene(passSceneName);
+                Questions.text = "Test Complete!";
+                AnswersA.text = "Press any button to continue.";
+                AnswersB.text = "";
+                AnswersC.text = "";
+                AnswersD.text = "";
+                if (first)
+                {
+                    PlayerData datatosave = new PlayerData();
+                    datatosave.correct_ans = correct;
+                    SaveScore(datatosave);
+                    SceneManager.LoadScene(passSceneName);
+                }
+                first = true;
+            }else if (IsPostTest == true)
+            {
+                PlayerData oldscore = LoadScore();
+                decimal adjustedscore = 100 * (correct - oldscore.correct_ans) / (15 - oldscore.correct_ans);
+                adjustedscore = System.Math.Round(adjustedscore, 2);
+                Questions.text = "Test Complete!";
+                AnswersA.text = "You got " + oldscore.correct_ans.ToString() + " Correct On The PreTest.";
+                AnswersB.text = "You got " + correct.ToString()+ " Correct On The Exit Test.";
+                AnswersC.text = "Your Score Is " + adjustedscore.ToString() + "%";
+                AnswersD.text = "Press any button to continue.";
             }
-            first = true;
         }
         Debug.Log(question_num);
+    }
+
+    private void SaveScore(PlayerData data)
+    {
+        // Convert the object to a JSON string ('true' formats it with line breaks for readability)
+        string json = JsonUtility.ToJson(data, true);
+
+        // Define the file path
+        string path = Path.Combine(UnityEngine.Application.persistentDataPath, "savefile.json");
+
+        // Write the string to the file
+        File.WriteAllText(path, json);
+
+        Debug.Log("Saved to: " + path);
+    }
+
+    private PlayerData LoadScore()
+    {
+        string path = Path.Combine(UnityEngine.Application.persistentDataPath, "savefile.json");
+
+        if (File.Exists(path))
+        {
+            string json = File.ReadAllText(path);
+            return JsonUtility.FromJson<PlayerData>(json);
+        }
+
+        Debug.LogWarning("Save file not found.");
+        return null;
     }
 }
