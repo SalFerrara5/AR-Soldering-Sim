@@ -41,6 +41,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Seg2 Joint Ins quiz.unity
     guid: d79999200ea39d94c957930b86d84013
+  - enabled: 1
+    path: Assets/Scenes/Segment 2 Layout.unity
+    guid: 7573339f02099e24aaf86c1ee1a7f1dd
+  - enabled: 1
+    path: Assets/Scenes/Segment 3 Layout.unity
+    guid: c7404a36129f19145a4c808859f184ae
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: d0aca7ec35cc5dd499227afe390eeec4, type: 2}
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
