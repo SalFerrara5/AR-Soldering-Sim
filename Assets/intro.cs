@@ -20,8 +20,8 @@ public class IntroManager : MonoBehaviour
     [Header("Number pad (built automatically)")]
     public GameObject keyButtonPrefab;    // a button prefab with a Unity UI Button + TMP label
     public RectTransform padParent;       // empty RectTransform on the right side of the canvas
-    public Vector2 cellSize = new Vector2(50, 20);
-    public Vector2 spacing = new Vector2(8, 4);
+    public Vector2 cellSize = new Vector2(70, 20);
+    public Vector2 spacing = new Vector2(40, 10);
 
     [Header("ID rules")]
     public int minLength = 3;
