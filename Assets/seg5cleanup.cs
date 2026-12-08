@@ -31,7 +31,7 @@ public class seg5cleanup : MonoBehaviour
 
     [Header("Scene Change (exact scene file names)")]
     public string nextSceneName = "PostTest";
-    public string previousSceneName = "Seg2 walkthrough new";
+    public string previousSceneName = "Segment 4 Layout";
     public string normalNextText = "NEXT";
     public string lastSlideNextText = "TAKE EXAM";
 
