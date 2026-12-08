@@ -8723,7 +8723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e676b3597ad770e4a9d9d98a6dc9edc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AmountOverlapNeeded: 3
+  AmountOverlapNeeded: 20
   SendActivation: {fileID: 296893896}
 --- !u!114 &678683710
 MonoBehaviour:
