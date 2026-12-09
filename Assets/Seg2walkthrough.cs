@@ -27,11 +27,11 @@ public class Segment2Walkthrough : MonoBehaviour
     [Header("Title Screen")]
     public bool showTitleScreen = true;
     public string titleScreenTitle = "Segment 2.1: LED Soldering Walkthrough";
-    public string titleScreenSubtitle = "Segment 2 assets";
+    public string titleScreenSubtitle = "";
     public string titleScreenNextText = "START";
 
     [Header("Scene Change (exact scene file names)")]
-    public string nextSceneName = "";
+    public string nextSceneName = "Seg2 Joint Ins quiz";
     public string previousSceneName = "Seg 1 Quiz";
     public string normalNextText = "NEXT";
     public string lastSlideNextText = "NEXT PART";
@@ -68,7 +68,7 @@ public class Segment2Walkthrough : MonoBehaviour
 
         "Place the soldering iron tip against both the LED lead and the PCB pad. Allow both surfaces to heat before applying solder.",
 
-        "Apply solder to the heated lead and PCB pad, rather than directly to the iron. Remove the solder wire first, followed by the soldering iron. Allow the joint to cool without movement.",
+        "Apply solder to heated lead and PCB pad, rather than directly to the iron. Remove the solder wire first, followed by soldering iron. Allow joint to cool without movement.",
 
         "Inspect the solder joint for proper coverage and wetting. Make sure there are no solder bridges, cracks, or excessive solder."
     };

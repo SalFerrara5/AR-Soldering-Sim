@@ -24,7 +24,7 @@ public class Seg2JointInsQuiz : MonoBehaviour
 
     [Header("Scene Change (exact scene file names)")]
     public string previousSceneName = "seg2 walkthrough new";
-    public string passSceneName = "";
+    public string passSceneName = "Segment 2 Layout";
 
     [Header("Anti double-press")]
     public float pressCooldown = 0.5f;
