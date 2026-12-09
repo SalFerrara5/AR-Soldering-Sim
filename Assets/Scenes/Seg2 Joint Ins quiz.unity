@@ -944,7 +944,7 @@ MonoBehaviour:
   passButtonText: NEXT SCENE
   failButtonText: RETAKE QUIZ
   previousSceneName: seg2 walkthrough new
-  passSceneName: 
+  passSceneName: Segment 2 Layout
   pressCooldown: 0.5
 --- !u!1 &407423917
 GameObject:
@@ -3342,7 +3342,7 @@ MonoBehaviour:
   passButtonText: NEXT SCENE
   failButtonText: RETAKE QUIZ
   previousSceneName: seg2 walkthrough new
-  passSceneName: 
+  passSceneName: Segment 2 Layout
   pressCooldown: 0.5
 --- !u!1001 &1107392524
 PrefabInstance:
