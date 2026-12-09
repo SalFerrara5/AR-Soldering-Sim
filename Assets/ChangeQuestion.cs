@@ -1,6 +1,5 @@
 using System.IO;
 using TMPro;
-using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class ChangeQuestion : MonoBehaviour
@@ -117,10 +116,12 @@ public class ChangeQuestion : MonoBehaviour
                 decimal adjustedscore = 100 * (correct - oldscore.correct_ans) / (15 - oldscore.correct_ans);
                 adjustedscore = System.Math.Round(adjustedscore, 2);
                 Questions.text = "Test Complete!";
-                AnswersA.text = "You got " + oldscore.correct_ans.ToString() + " Correct On The PreTest.";
-                AnswersB.text = "You got " + correct.ToString()+ " Correct On The Exit Test.";
-                AnswersC.text = "Your Score Is " + adjustedscore.ToString() + "%";
+                AnswersA.text = "You Got " + oldscore.correct_ans.ToString() + " Correct On The PreTest.";
+                AnswersB.text = "You Got " + correct.ToString()+ " Correct On The Exit Test.";
+                AnswersC.text = "Your Improvement Score Is " + adjustedscore.ToString() + "%";
                 AnswersD.text = "Press any button to continue.";
+
+            // ADD in a congrats thing
             }
         }
         Debug.Log(question_num);
