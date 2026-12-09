@@ -8534,6 +8534,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: iron_holder
       objectReference: {fileID: 0}
+    - target: {fileID: 5233672405687446296, guid: f93e1d7507c9d8f488632f798b48b3a4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -9103484930961366303, guid: 2646b65dc3edf7249bbeec54065f3a2c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25890,7 +25894,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: -9103484930961366303, guid: 2646b65dc3edf7249bbeec54065f3a2c, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
