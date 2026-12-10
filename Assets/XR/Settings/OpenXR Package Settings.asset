@@ -1,5 +1,30 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9212727055655166927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a1f07dc5afe854f9f12a4194aca3fb, type: 3}
+  m_Name: WebGL
+  m_EditorClassIdentifier: 
+  features:
+  - {fileID: -4650001422740979773}
+  customLoaderName: 
+  m_renderMode: 1
+  m_latencyOptimization: 0
+  m_autoColorSubmissionMode: 1
+  m_colorSubmissionModes:
+    m_List: 00000000
+  m_depthSubmissionMode: 0
+  m_spacewarpMotionVectorTextureFormat: 0
+  m_optimizeBufferDiscards: 0
+  m_symmetricProjection: 0
+  m_foveatedRenderingApi: 0
 --- !u!114 &-8938509740030168679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,7 +252,6 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   enableSubsampledLayout: 0
-  useEyeTracking: 1
 --- !u!114 &-7464114669968185905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -422,52 +446,34 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: 
   features:
-  - {fileID: 3396043172477065139}
-  - {fileID: 3396311728594630833}
   - {fileID: -4210136523732432600}
-  - {fileID: 8797262886673521450}
-  - {fileID: 8813572466498970022}
-  - {fileID: -1515289358199783095}
-  - {fileID: -5426798357014373497}
-  - {fileID: 2562584914059200831}
-  - {fileID: 5231513602888267854}
-  - {fileID: -1860182997579374194}
-  - {fileID: -1178122779303835350}
-  - {fileID: 4913950099724500632}
-  - {fileID: 7388496699919608577}
-  - {fileID: -7655582954249591196}
-  - {fileID: -8938509740030168679}
-  - {fileID: -5244550639071526865}
-  - {fileID: -7823245380358987359}
-  - {fileID: -4804686104411524808}
-  - {fileID: -8151143773585761499}
-  - {fileID: 8209209162718541615}
-  - {fileID: 3165539731464540874}
-  - {fileID: -7058546666157247596}
-  - {fileID: 1757638939860275440}
-  - {fileID: -6856288625222257591}
-  - {fileID: 125070658166581090}
-  - {fileID: 4501278544272484741}
-  - {fileID: 2864543668194453574}
-  - {fileID: 3837755582942784777}
-  - {fileID: 8098987090374082384}
-  - {fileID: 1465969935205106278}
-  - {fileID: 3135669355796265562}
-  - {fileID: -2749719707172690695}
-  - {fileID: -450618956594522975}
-  - {fileID: 5376390112833753426}
-  - {fileID: 2650701146350154918}
-  - {fileID: -8637185626871761483}
-  - {fileID: -2875317380302316972}
+  - {fileID: 7343339733655435237}
   - {fileID: -1873275199114950803}
   - {fileID: -6926928128855881164}
-  - {fileID: 7343339733655435237}
+  - {fileID: 3165539731464540874}
+  - {fileID: -1860182997579374194}
+  - {fileID: -5244550639071526865}
+  - {fileID: -1178122779303835350}
+  - {fileID: -7058546666157247596}
+  - {fileID: 5231513602888267854}
+  - {fileID: -4804686104411524808}
+  - {fileID: 8797262886673521450}
+  - {fileID: -8637185626871761483}
+  - {fileID: -8151143773585761499}
+  - {fileID: 4913950099724500632}
+  - {fileID: 7336777873975673326}
+  - {fileID: -3982891022298813206}
   - {fileID: -8704115948555321920}
   - {fileID: 8407831817516744130}
-  - {fileID: 4555817563608814876}
-  - {fileID: -3982891022298813206}
-  - {fileID: 7336777873975673326}
-  - {fileID: 2144072684856887296}
+  - {fileID: -5426798357014373497}
+  - {fileID: -7655582954249591196}
+  - {fileID: 3396311728594630833}
+  - {fileID: -1515289358199783095}
+  - {fileID: 2562584914059200831}
+  - {fileID: 3396043172477065139}
+  - {fileID: 8209209162718541615}
+  - {fileID: -8938509740030168679}
+  - {fileID: -2875317380302316972}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -605,7 +611,6 @@ MonoBehaviour:
   required: 0
   customRuntimeLoaderName: 
   enableSubsampledLayout: 0
-  useEyeTracking: 1
 --- !u!114 &-4804686104411524808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -623,6 +628,28 @@ MonoBehaviour:
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.htcvive
   openxrExtensionStrings: 
+  company: Unity
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
+--- !u!114 &-4650001422740979773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b213d3e3c7f3109449eb46a4c8ee42f0, type: 3}
+  m_Name: XrPerformanceSettingsFeature WebGL
+  m_EditorClassIdentifier: 
+  m_enabled: 0
+  nameUi: XR Performance Settings
+  version: 1.0.0
+  featureIdInternal: com.unity.openxr.feature.extension.performance_settings
+  openxrExtensionStrings: XR_EXT_performance_settings
   company: Unity
   priority: 0
   targetOpenXRApiVersion: 
@@ -744,12 +771,12 @@ MonoBehaviour:
     XR_FB_spatial_entity_user XR_FB_spatial_entity_query XR_FB_spatial_entity_storage
     XR_FB_spatial_entity_storage_batch XR_META_spatial_entity_mesh XR_META_performance_metrics
     XR_FB_spatial_entity_sharing XR_FB_scene XR_FB_spatial_entity_container XR_FB_scene_capture
-    XR_FB_face_tracking XR_FB_face_tracking2 XR_FB_eye_tracking XR_FB_eye_tracking_social
-    XR_FB_body_tracking XR_META_body_tracking_full_body XR_META_body_tracking_calibration
-    XR_META_body_tracking_fidelity XR_FB_keyboard_tracking XR_META_virtual_keyboard
-    XR_FB_passthrough XR_FB_triangle_mesh XR_FB_passthrough_keyboard_hands XR_META_passthrough_layer_resumed_event
-    XR_META_passthrough_color_lut XR_META_passthrough_preferences XR_OCULUS_audio_device_guid
-    XR_FB_common_events XR_FB_hand_tracking_capsules XR_FB_hand_tracking_mesh XR_FB_hand_tracking_aim
+    XR_FB_face_tracking XR_FB_face_tracking2 XR_FB_eye_tracking_social XR_FB_body_tracking
+    XR_META_body_tracking_full_body XR_META_body_tracking_calibration XR_META_body_tracking_fidelity
+    XR_FB_keyboard_tracking XR_META_virtual_keyboard XR_FB_passthrough XR_FB_triangle_mesh
+    XR_FB_passthrough_keyboard_hands XR_META_passthrough_layer_resumed_event XR_META_passthrough_color_lut
+    XR_META_passthrough_preferences XR_OCULUS_audio_device_guid XR_FB_common_events
+    XR_FB_hand_tracking_capsules XR_FB_hand_tracking_mesh XR_FB_hand_tracking_aim
     XR_FB_touch_controller_pro XR_FB_touch_controller_proximity XR_FB_composition_layer_depth_test
     XR_FB_haptic_amplitude_envelope XR_FB_haptic_pcm XR_EXT_haptic_parametric XR_META_local_dimming
     XR_META_hand_tracking_wide_motion_mode XR_EXT_hand_tracking_data_source XR_EXT_hand_joints_motion_range
@@ -968,52 +995,33 @@ MonoBehaviour:
   m_Name: Android
   m_EditorClassIdentifier: 
   features:
-  - {fileID: -4189141226348454357}
-  - {fileID: -3282389461776936123}
-  - {fileID: 8043699007935744146}
-  - {fileID: 1836816570845379}
   - {fileID: -6686412528961831382}
-  - {fileID: -5582248627474884493}
-  - {fileID: -7464114669968185905}
-  - {fileID: 4019509733639836239}
-  - {fileID: -8037880214096782360}
-  - {fileID: -4629912804868741866}
-  - {fileID: -2860667407137025705}
-  - {fileID: -2097079751640146338}
-  - {fileID: 6393128724776686586}
-  - {fileID: 7129173470994017355}
-  - {fileID: 6394741681206588643}
-  - {fileID: 6590722333348688387}
-  - {fileID: -7607475249992589507}
-  - {fileID: 223957379214630185}
-  - {fileID: 4849177841680974427}
-  - {fileID: -6479885844101262268}
-  - {fileID: -1234970650736003298}
-  - {fileID: -4444446151308370704}
-  - {fileID: 6775973307564670391}
-  - {fileID: -7061875134241211960}
-  - {fileID: 2769811842108625475}
-  - {fileID: -3701276769856679893}
-  - {fileID: -7266781058465113354}
-  - {fileID: 1034064090686590648}
-  - {fileID: 4429312222334837906}
-  - {fileID: -8852882667677703450}
-  - {fileID: -8231904508425380682}
-  - {fileID: 7018638322062958170}
-  - {fileID: 529322240740405996}
-  - {fileID: 2290884177228026218}
-  - {fileID: 2974433041909534001}
-  - {fileID: -1996694708042996730}
-  - {fileID: 5120834373308902120}
+  - {fileID: 5305826597596623389}
   - {fileID: -6491791474441225736}
   - {fileID: 1425268702149000564}
-  - {fileID: 5305826597596623389}
-  - {fileID: -1229495928789660432}
-  - {fileID: 5268440938880551567}
-  - {fileID: -7429984715082757394}
-  - {fileID: 3149569522322494790}
+  - {fileID: -6479885844101262268}
+  - {fileID: -2860667407137025705}
+  - {fileID: -7607475249992589507}
+  - {fileID: -2097079751640146338}
+  - {fileID: -1234970650736003298}
+  - {fileID: -5582248627474884493}
+  - {fileID: 2974433041909534001}
+  - {fileID: 1836816570845379}
+  - {fileID: 4849177841680974427}
+  - {fileID: 6393128724776686586}
   - {fileID: -1013173174982662464}
-  - {fileID: 760448207091482372}
+  - {fileID: 3149569522322494790}
+  - {fileID: -1229495928789660432}
+  - {fileID: 5120834373308902120}
+  - {fileID: 5268440938880551567}
+  - {fileID: -8037880214096782360}
+  - {fileID: 8043699007935744146}
+  - {fileID: -3282389461776936123}
+  - {fileID: 4019509733639836239}
+  - {fileID: -4629912804868741866}
+  - {fileID: -4189141226348454357}
+  - {fileID: 6590722333348688387}
+  - {fileID: -1996694708042996730}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -1103,7 +1111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feeef8d85de8db242bdda70cc7ff5acd, type: 3}
   m_Name: OculusTouchControllerProfile Standalone
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Oculus Touch Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.oculustouch
@@ -1147,7 +1155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d28f705476c80d47acb3dfade3d3142, type: 3}
   m_Name: MetaXRFoveationFeature Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta XR Foveation
   version: 1.0.0
   featureIdInternal: com.meta.openxr.feature.foveation
@@ -1237,11 +1245,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0ebc320a151d3408ea1e9fce54d40e, type: 3}
   m_Name: OpenXR Package Settings
   m_EditorClassIdentifier: 
-  Keys: 010000000400000007000000
+  Keys: 0100000004000000070000000d000000
   Values:
   - {fileID: -6656560069697663168}
   - {fileID: -2389830318591616440}
   - {fileID: -2043880782111240061}
+  - {fileID: -9212727055655166927}
 --- !u!114 &1836816570845379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1282,8 +1291,8 @@ MonoBehaviour:
     enabled: 1
   forceRemoveInternetPermission: 0
   m_symmetricProjection: 0
+  m_foveatedRenderingApi: 0
   systemSplashScreen: {fileID: 0}
-  enableSystemKeyboard: 0
   m_optimizeBufferDiscards: 1
   lateLatchingMode: 0
   lateLatchingDebug: 0
@@ -1662,7 +1671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1927c045052a06d49a9b21fdcaa26db6, type: 3}
   m_Name: MetaXRFeature Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta XR Feature
   version: 0.0.1
   featureIdInternal: com.meta.openxr.feature.metaxr
@@ -1676,12 +1685,12 @@ MonoBehaviour:
     XR_FB_spatial_entity_user XR_FB_spatial_entity_query XR_FB_spatial_entity_storage
     XR_FB_spatial_entity_storage_batch XR_META_spatial_entity_mesh XR_META_performance_metrics
     XR_FB_spatial_entity_sharing XR_FB_scene XR_FB_spatial_entity_container XR_FB_scene_capture
-    XR_FB_face_tracking XR_FB_face_tracking2 XR_FB_eye_tracking XR_FB_eye_tracking_social
-    XR_FB_body_tracking XR_META_body_tracking_full_body XR_META_body_tracking_calibration
-    XR_META_body_tracking_fidelity XR_FB_keyboard_tracking XR_META_virtual_keyboard
-    XR_FB_passthrough XR_FB_triangle_mesh XR_FB_passthrough_keyboard_hands XR_META_passthrough_layer_resumed_event
-    XR_META_passthrough_color_lut XR_META_passthrough_preferences XR_OCULUS_audio_device_guid
-    XR_FB_common_events XR_FB_hand_tracking_capsules XR_FB_hand_tracking_mesh XR_FB_hand_tracking_aim
+    XR_FB_face_tracking XR_FB_face_tracking2 XR_FB_eye_tracking_social XR_FB_body_tracking
+    XR_META_body_tracking_full_body XR_META_body_tracking_calibration XR_META_body_tracking_fidelity
+    XR_FB_keyboard_tracking XR_META_virtual_keyboard XR_FB_passthrough XR_FB_triangle_mesh
+    XR_FB_passthrough_keyboard_hands XR_META_passthrough_layer_resumed_event XR_META_passthrough_color_lut
+    XR_META_passthrough_preferences XR_OCULUS_audio_device_guid XR_FB_common_events
+    XR_FB_hand_tracking_capsules XR_FB_hand_tracking_mesh XR_FB_hand_tracking_aim
     XR_FB_touch_controller_pro XR_FB_touch_controller_proximity XR_FB_composition_layer_depth_test
     XR_FB_haptic_amplitude_envelope XR_FB_haptic_pcm XR_EXT_haptic_parametric XR_META_local_dimming
     XR_META_hand_tracking_wide_motion_mode XR_EXT_hand_tracking_data_source XR_EXT_hand_joints_motion_range
@@ -1820,7 +1829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feeef8d85de8db242bdda70cc7ff5acd, type: 3}
   m_Name: OculusTouchControllerProfile Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Oculus Touch Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.oculustouch
@@ -1953,7 +1962,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81954520b8bbd2f458104fe69f5a7680, type: 3}
   m_Name: MetaXRSpaceWarp Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta XR Space Warp
   version: 1.0.0
   featureIdInternal: com.meta.openxr.feature.spacewarp
@@ -1997,7 +2006,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4710975c7840e7d499bbb3757c22b0a5, type: 3}
   m_Name: MetaXRSubsampledLayout Android
   m_EditorClassIdentifier: 
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta XR Subsampled Layout
   version: 0.0.1
   featureIdInternal: com.meta.openxr.feature.subsampledLayout
