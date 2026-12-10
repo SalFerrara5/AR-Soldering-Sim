@@ -24,9 +24,10 @@ namespace ARSolder.Diagnostics
     /// throw a NullReferenceException for every pointer - no hover, no clicks, no
     /// selection, with no obvious error unless you look for it.
     ///
-    /// This component waits until everything has started, then toggles such a module off
-    /// and on once, which is exactly the path that makes the SDK create the camera.
-    /// It also reports scenes that still contain more than one module (the SDK allows
+    /// This component gives such a module a pointer camera of its own, on a separate object.
+    /// It must NOT be the module's GameObject: the SDK moves this camera to the pointer, and
+    /// when the module sits on a UI panel that move drags the panel to a new spot as soon as
+    /// a hand comes near. It also reports scenes with more than one module (the SDK allows
     /// only one, and a second silently steals the static instance).
     ///
     /// Installs itself automatically in every scene: no GameObject, no prefab and no
@@ -36,11 +37,11 @@ namespace ARSolder.Diagnostics
     public class PointableCanvasModuleFix : MonoBehaviour
     {
         const string Prefix = "[ARSP] ";
-        const int AttemptFrames = 120;
 
         static PointableCanvasModuleFix _instance;
         static bool _warnedMultiple;
-        int _framesLeft;
+        static Camera _pointerCamera;
+        float _timer;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -52,22 +53,22 @@ namespace ARSolder.Diagnostics
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<PointableCanvasModuleFix>();
             SceneManager.sceneLoaded += OnSceneLoaded;
-            _instance._framesLeft = AttemptFrames;
         }
 
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             _warnedMultiple = false;
-            if (_instance != null)
-                _instance._framesLeft = AttemptFrames;
         }
 
         void Update()
         {
-            if (_framesLeft <= 0)
+            // Fast at first (the module is made in Start), then a slow watchdog: a module that
+            // is turned off and on again rebuilds its camera on its own GameObject.
+            _timer -= Time.unscaledDeltaTime;
+            if (_timer > 0f)
                 return;
 
-            _framesLeft--;
+            _timer = Time.time < 30f ? 0.25f : 2f;
 
             try
             {
@@ -75,7 +76,7 @@ namespace ARSolder.Diagnostics
             }
             catch (Exception e)
             {
-                _framesLeft = 0;
+                _timer = 2f;
                 Debug.LogWarning(Prefix + "fix failed: " + e.GetType().Name + " " + e.Message);
             }
         }
@@ -83,7 +84,6 @@ namespace ARSolder.Diagnostics
         static void Apply()
         {
             int modules = 0;
-            bool stillMissing = false;
 
             foreach (MonoBehaviour mb in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(
                          FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -96,25 +96,30 @@ namespace ARSolder.Diagnostics
 
                 modules++;
 
-                if (ReadField(mb, "_pointerEventCamera") is Camera)
+                var current = ReadField(mb, "_pointerEventCamera") as Camera;
+
+                // Good state: a camera that lives on its own object. The SDK moves this camera
+                // to the pointer, so it must never be the module's GameObject (that GameObject
+                // is often a UI panel) or the panel jumps when a hand comes near.
+                if (current != null && current.gameObject != mb.gameObject)
                     continue;
 
-                // Build the camera the SDK would have built in OnEnable and hand it over.
-                // Toggling the component instead depends on Start having run first, and it
-                // throws inside BaseInputModule.OnDisable when the module has no EventSystem.
-                var cam = mb.gameObject.AddComponent<Camera>();
-                cam.nearClipPlane = 0.1f;
-                cam.enabled = false;
+                if (current != null)
+                {
+                    Debug.Log(Prefix + "the SDK built its pointer camera on " + PathOf(mb.transform)
+                              + "; moving it to its own object so the panel cannot jump");
+                    UnityEngine.Object.Destroy(current);
+                }
+
+                Camera cam = GetPointerCamera();
 
                 if (SetField(mb, "_pointerEventCamera", cam))
                 {
-                    Debug.Log(Prefix + "created the pointer camera for " + PathOf(mb.transform)
+                    Debug.Log(Prefix + "pointer camera ready for " + PathOf(mb.transform)
                               + " (UI selection repaired)");
                 }
                 else
                 {
-                    UnityEngine.Object.Destroy(cam);
-                    stillMissing = true;
                     Debug.LogWarning(Prefix + "could not assign the pointer camera for " + PathOf(mb.transform));
                 }
             }
@@ -128,12 +133,19 @@ namespace ARSolder.Diagnostics
                                  + "Leave exactly one (Tools > AR Solder > Fix This Scene disables the extras).");
             }
 
-            if (!stillMissing)
-            {
-                // Everything that exists has a camera; stop trying.
-                if (_instance != null)
-                    _instance._framesLeft = 0;
-            }
+        }
+
+        static Camera GetPointerCamera()
+        {
+            if (_pointerCamera != null)
+                return _pointerCamera;
+
+            var go = new GameObject("~PointableCanvasPointerCamera");
+            DontDestroyOnLoad(go);
+            _pointerCamera = go.AddComponent<Camera>();
+            _pointerCamera.nearClipPlane = 0.1f;
+            _pointerCamera.enabled = false;
+            return _pointerCamera;
         }
 
         static object ReadField(object target, string name)
